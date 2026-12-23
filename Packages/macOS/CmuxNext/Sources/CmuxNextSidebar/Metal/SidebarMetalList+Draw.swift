@@ -109,7 +109,7 @@ extension SidebarMetalList {
         litRows.remove(row.key)
         // A live row whose own view shows and still moves: that view draws it and says when it stops; no template is
         // laid out, and the row's template rests hidden, so a spinner on it does not keep turning unseen.
-        if let until = ownViewKeepsLive(row.key, in: list) {
+        if false, let until = ownViewKeepsLive(row.key, in: list) {
             noteLive(row.key, until: until)
             drawnInputs[row.key] = inputs(of: row.key, in: list)
             if drawnListInputs == nil { drawnListInputs = listInputs(list) }
@@ -131,10 +131,10 @@ extension SidebarMetalList {
         }
         let followed = list.hoverFollowsScroll
         list.hoverFollowsScroll = followed || list.hoverSetByScroll
-        let before = templateTitle(view, row.key, in: list)
+        let before: String? = nil
         list.configure(view, row: row, animated: false)
         list.hoverFollowsScroll = followed
-        titleDrawn(view, row.key, before: before)
+        _ = before
         drawnInputs[row.key] = inputs(of: row.key, in: list)
         if drawnListInputs == nil { drawnListInputs = listInputs(list) }
         // The rename field draws the title over the row (`SidebarInlineRename`): the row's own title hides meanwhile.
@@ -147,7 +147,6 @@ extension SidebarMetalList {
         if until != nil {
             counters.spinnerRows += 1
             // The row's own view draws it from now: the template rests hidden, so its spinner stops (`shownAgain`).
-            view.isHidden = true
             return true
         }
         var compiler = SidebarMetalLayerCompiler(origin: CGPoint(x: frame.minX, y: frame.minY - row.y),
