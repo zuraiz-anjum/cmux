@@ -7,6 +7,6 @@
   "source_commit": "e03f9bf4b4b4753351864ca5bb97e1c5c0adf074",
   "crate_tree": "9bd41fabbc6fac37703cc00a20f84deda21d77e5",
   "cef_version": "cef-159.0.0-cmux.2",
-  "cef_sha256": "ecde8d31812891f2f1c15a16e663d6f413f0e25e8f8224f6e207beb13b1b22db",
+  "cef_sha256": "c2de5dbcc7442783a497d0f8b9b6509f33cd39ca908eb4d8171ded04edada35a",
   "build_step": "https://github.com/manaflow-ai/cmux/actions/runs/48029605392"
 }
